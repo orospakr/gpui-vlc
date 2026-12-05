@@ -1,0 +1,29 @@
+[package]
+name = "gpui-vlc"
+version = "0.1.0"
+edition = "2024"
+description = "Zero-copy, hardware-decoded libVLC video playback inside GPUI windows (Wayland)"
+license = "MIT"
+repository = "https://github.com/orospakr/gpui-vlc"
+readme = "README.md"
+keywords = ["gpui", "vlc", "libvlc", "video", "wayland"]
+categories = ["multimedia::video", "gui"]
+exclude = ["patches/"]
+
+[dependencies]
+futures = "0.3"
+gpui = "0.2.2"
+raw-window-handle = "0.6"
+
+[build-dependencies]
+cc = "1"
+pkg-config = "0.3"
+
+[profile.dev]
+opt-level = 1
+
+# gpui 0.2.2's http client pulls in xattr 0.2.3, which no longer builds against
+# current libc (the Linux ENOATTR alias was dropped). One-line local fix; an
+# application depending on gpui-vlc needs the same patch until gpui moves on.
+[patch.crates-io]
+xattr = { path = "patches/xattr" }
